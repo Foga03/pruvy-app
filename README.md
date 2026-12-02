@@ -7,3 +7,5 @@ Pagine di avvio delle app interne PRUVY. Servono solo a dare a ogni app la sua i
 - `mondo/`: Mondo PRUVY
 
 Aperta nel browser, ogni pagina spiega come aggiungerla alla Home. Aperta dall'icona, apre subito l'app.
+
+- `os/`: PRUVY, il sistema operativo dell'agenzia (solo i file pubblicati; il codice sta nel repository privato `pruvy-os`). Accesso con link via email, dati protetti dai permessi del database.

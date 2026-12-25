@@ -3,7 +3,8 @@
 ## Cosa è stato fatto
 Ramo separato (orfano, non tocca l'app) con le 31 slide JPG dei 4 caroselli di fine anno del Pool del Chiese, caricate qui solo per avere link pubblici da passare a Metricool.
 - pool-a01…a07: «Compiti per le vacanze del mister»
-- pool-b01…b08: «Che giocatore sei a Natale?»
+- pool-b01…b08: «Che giocatore sei a Natale?» (prima versione, non più usata)
+- pool-e01…e08: «Che giocatore sei stato a Natale?» (versione al passato per l uscita del 26/12, quella programmata)
 - pool-c01…c08: «Le cose che il calcio ti insegna»
 - pool-d01…d08: «Buoni propositi 2027»
 

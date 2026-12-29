@@ -28,6 +28,13 @@
   ol li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; background: #fff; color: #050A14; }
   .hint { margin: 14px 0 0; font-size: 14px; color: #A9BBE6; }
   .go { display: flex; align-items: center; justify-content: center; margin-top: 16px; min-height: 54px; border-radius: 16px; background: #fff; color: #050A14; font-weight: 700; font-size: 17px; text-decoration: none; }
+  button.go { width: 100%; margin: 0; border: 0; font: inherit; font-weight: 700; font-size: 17px; }
+  [hidden] { display: none !important; }
+  details { margin-top: 14px; border-top: 1px solid rgba(255,255,255,.12); font-size: 15px; }
+  summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: #A9BBE6; }
+  summary::after { content: '+'; margin-left: auto; font-size: 20px; }
+  details[open] summary::after { content: '−'; }
+  details p { margin: 0 0 12px; }
   .go.open { background: transparent; color: #F3F7FF; border: 1.5px solid rgba(255,255,255,.2); min-height: 48px; font-size: 16px; }
   .go:focus-visible { outline: 3px solid #4DA6FF; outline-offset: 3px; }
   .only-ios, .only-android, .only-desk { display: none; }
@@ -43,24 +50,35 @@
     </div>
     <div class="box">
       <div class="only-ios">
-        <h2>Mettila nella schermata Home</h2>
+        <h2>Installala sull’iPhone</h2>
         <ol>
-          <li>Apri questa pagina con Safari.</li>
-          <li>Tocca Condividi, il quadrato con la freccia in su. Se non lo vedi, è dentro i tre puntini.</li>
-          <li>Scorri e scegli «Aggiungi alla schermata Home». Se c’è la voce «Apri come app web», lasciala accesa. Tocca «Aggiungi».</li>
-          <li>Apri PRUVY dalla nuova icona ed entra con la tua email e la tua password.</li>
-          <li>Tocca «Attiva gli avvisi», poi «Consenti».</li>
+          <li>Da Safari tocca «Installa l’app» qui sotto, poi «Consenti».</li>
+          <li>Apri Impostazioni: in alto c’è «Profilo scaricato». Toccalo, poi «Installa» e metti il codice del telefono.</li>
+          <li>Sulla Home trovi l’icona con la P: aprila ed entra con la tua email e la tua password.</li>
+          <li>Se hai i tuoi contatti in PRUVY, tocca «Attiva gli avvisi» e poi «Consenti».</li>
         </ol>
-        <p class="hint">Gli avvisi funzionano da iOS 16.4 in su e solo aprendo PRUVY dall’icona.</p>
+        <a class="go" href="pruvy.mobileconfig">Installa l’app</a>
+        <p class="hint">L’iPhone segnala il profilo come «non verificato»: è normale, contiene solo il collegamento e l’icona. Funziona solo da Safari. Se «Profilo scaricato» non compare, apri l’app File, vai in Download e tocca il file.</p>
+        <details id="avvisi">
+          <summary>Non vedi «Attiva gli avvisi»?</summary>
+          <p>Alcuni iPhone mandano gli avvisi solo se l’icona viene aggiunta da Safari. Serve iOS 16.4 o più recente. L’app e la P sono le stesse.</p>
+          <ol>
+            <li>Apri Safari e vai su app.pruvytech.com/os/installa.html</li>
+            <li>Tocca Condividi, il quadrato con la freccia in su. Se non lo vedi, è dentro i tre puntini.</li>
+            <li>Scegli «Aggiungi alla schermata Home», lascia accesa «Apri come app web» se c’è, e tocca «Aggiungi».</li>
+            <li>Apri PRUVY dalla nuova icona, entra e tocca «Attiva gli avvisi». Poi togli l’icona vecchia.</li>
+          </ol>
+        </details>
       </div>
       <div class="only-android">
-        <h2>Mettila nella schermata Home</h2>
-        <ol>
+        <h2>Installala sul telefono</h2>
+        <button class="go" id="installa" type="button" hidden>Installa l’app</button>
+        <ol id="a-mano">
           <li>Apri questa pagina con Chrome.</li>
           <li>Tocca ⋮ in alto a destra.</li>
           <li>Scegli «Aggiungi a schermata Home» oppure «Installa app».</li>
-          <li>Apri PRUVY dalla nuova icona, entra e tocca «Attiva gli avvisi».</li>
         </ol>
+        <p class="hint">Poi apri PRUVY dall’icona con la P, entra e tocca «Attiva gli avvisi».</p>
       </div>
       <div class="only-desk">
         <h2>Per averla sul telefono</h2>
@@ -74,6 +92,14 @@
   (function () {
     var ua = navigator.userAgent, r = document.documentElement
     var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+    // Android: Chrome installa davvero l'app con un tocco. Finché non lo propone restano i passaggi a mano.
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault()
+      var b = document.getElementById('installa'), m = document.getElementById('a-mano')
+      b.hidden = false; m.hidden = true
+      b.onclick = function () { b.disabled = true; e.prompt(); e.userChoice.then(function () { b.hidden = true; b.disabled = false; m.hidden = false }) }
+    })
+    if (location.hash === '#avvisi') document.getElementById('avvisi').open = true
     r.className = ios ? 'ios' : /Android/.test(ua) ? 'android' : 'desk'
   })()
 </script>

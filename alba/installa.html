@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Metti Alba sul telefono</title>
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#1E2559"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Alba"><link rel="apple-touch-icon" href="alba-180.png"><link rel="icon" href="alba.svg">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#1E2559;color:#fff;font:17px/1.5 -apple-system,system-ui,sans-serif}main{max-width:460px;margin:auto;padding:max(48px,env(safe-area-inset-top)) 20px 48px}
+img{width:96px;height:96px;border-radius:22%;box-shadow:0 0 0 2px #4a55a3}h1{font-size:34px;line-height:1.1;margin:18px 0 20px;letter-spacing:-.02em}ol{padding-left:24px;margin:0 0 24px}li{padding:0 0 10px 6px}
+.go{display:block;width:100%;border:0;text-align:center;background:#FFC83D;color:#171C45;font:700 19px/60px -apple-system,system-ui,sans-serif;border-radius:16px;text-decoration:none}p{color:#c3caf0}a.apri{display:block;text-align:center;color:#fff;padding:18px;font-weight:600}details{margin-top:18px}summary{min-height:44px;cursor:pointer;font-weight:600}[hidden]{display:none!important}
+.ios,.android,.desk{display:none}[data-su=ios] .ios,[data-su=android] .android,[data-su=desk] .desk{display:block}</style></head>
+<body><main><img src="alba-180.png" alt=""><h1>Metti Alba sul telefono</h1>
+<div class="ios"><ol><li>In Safari tocca Condividi, il quadrato con la freccia in su. Se non lo vedi, è dentro i tre puntini.</li><li>Scegli «Aggiungi alla schermata Home» e poi «Aggiungi».</li><li>Apri Alba dalla nuova icona con il sole ed entra con email e password.</li></ol>
+<details><summary>Preferisco il pulsante di installazione</summary><p>Tocca il pulsante e poi «Consenti». Apri Impostazioni, tocca «Profilo scaricato» in alto, poi «Installa». L'iPhone lo segnala come «non verificato»: contiene solo il collegamento e l'icona.</p><a class="go" href="alba.mobileconfig">Installa Alba</a></details></div>
+<div class="android"><button class="go" id="b" hidden>Installa Alba</button><ol id="m"><li>Apri questa pagina con Chrome.</li><li>Tocca i tre puntini in alto a destra.</li><li>Scegli «Aggiungi a schermata Home».</li></ol></div>
+<div class="desk"><p>Apri questo stesso indirizzo dal telefono: lì trovi i passaggi.</p></div><a class="apri" href="./">Apri Alba qui</a></main>
+<script>var u=navigator.userAgent;document.body.dataset.su=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'ios':/Android/.test(u)?'android':'desk';addEventListener('beforeinstallprompt',function(e){e.preventDefault();var b=document.getElementById('b');b.hidden=false;document.getElementById('m').hidden=true;b.onclick=function(){e.prompt()}})</script></body></html>
